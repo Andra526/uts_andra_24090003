@@ -1,0 +1,378 @@
+/* =========================
+   RESET & DASAR
+========================= */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+html, body {
+    height: 100%;
+    background: #f7f7f7;
+}
+
+/* =========================
+   LOGIN (tetap utuh)
+========================= */
+.container {
+    width: 100%;
+    height: 100vh;
+    display: flex;
+}
+
+.left-section {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #f5f7fa;
+}
+
+.left-section img {
+    width: 80%;
+    opacity: 0.9;
+}
+
+.right-section {
+    flex: 1;
+    background: #ffffff;
+    padding: 60px 40px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.right-section h1 {
+    font-size: 32px;
+    margin-bottom: 40px;
+    color: #333;
+}
+
+.input-group {
+    margin-bottom: 20px;
+    display: flex;
+    flex-direction: column;
+}
+
+.input-group label {
+    margin-bottom: 5px;
+    color: #555;
+    font-weight: 500;
+}
+
+.input-group input {
+    padding: 12px 15px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    outline: none;
+    font-size: 16px;
+    transition: all 0.3s ease;
+}
+
+.input-group input:focus {
+    border-color: #4CAF50;
+    box-shadow: 0 0 5px rgba(76, 175, 80, 0.4);
+}
+
+.forgot {
+    display: block;
+    text-align: right;
+    font-size: 14px;
+    color: #4CAF50;
+    text-decoration: none;
+    margin-bottom: 20px;
+}
+
+.login-btn {
+    width: 100%;
+    padding: 15px;
+    background-color: #4CAF50;
+    color: white;
+    font-size: 16px;
+    font-weight: 600;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+}
+
+.login-btn:hover {
+    background-color: #45a049;
+}
+
+/* =========================
+   DASHBOARD & PRODUK
+========================= */
+.layout {
+    display: flex;
+    min-height: 100vh; /* putih memanjang ke bawah */
+}
+
+/* Sidebar */
+.sidebar {
+    width: 90px;
+    background: #ececec;
+    display: flex;
+    justify-content: center;
+    padding-top: 40px;
+}
+
+.icon-list {
+    display: flex;
+    flex-direction: column;
+    gap: 35px;
+}
+
+.side-icon {
+    width: 26px;
+    opacity: 0.65;
+    cursor: pointer;
+    transition: opacity 0.3s;
+}
+
+.side-icon:hover {
+    opacity: 1;
+}
+
+/* Main Content */
+.content {
+    flex: 1;
+    padding: 40px 50px;
+    background: white; /* putih memanjang */
+    min-height: 100vh;
+}
+
+/* Judul */
+.title {
+    font-size: 28px;
+    font-weight: 600;
+    margin-bottom: 25px;
+}
+
+/* Card Dashboard */
+.card-wrapper {
+    display: flex;
+    gap: 25px;
+    margin-bottom: 50px;
+    flex-wrap: wrap;
+}
+
+.card {
+    flex: 1;
+    min-width: 200px;
+    border: 1px solid #ddd;
+    border-radius: 10px;
+    padding: 20px;
+    text-align: center;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    background: white;
+}
+
+.card-icon {
+    width: 30px;
+    margin-bottom: 10px;
+}
+
+.card h3 {
+    font-size: 15px;
+    color: #444;
+    margin-bottom: 8px;
+}
+
+.card p {
+    font-size: 26px;
+    font-weight: bold;
+    margin-top: 5px;
+}
+
+/* Table Produk */
+.table-box {
+    background: white;
+    padding: 25px;
+    border-radius: 15px;
+    border: 1px solid #ddd;
+    width: 100%;
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+th, td {
+    padding: 12px;
+    text-align: left;
+    font-size: 15px;
+    border-bottom: 1px solid #ddd;
+}
+
+th {
+    background-color: #f8f8f8;
+}
+
+/* Tombol aksi */
+.btn-add, .edit-btn, .delete-btn {
+    padding: 8px 12px;
+    border-radius: 6px;
+    border: none;
+    cursor: pointer;
+}
+
+.btn-add {
+    background: #4CAF50;
+    color: white;
+    margin-bottom: 15px;
+}
+
+.edit-btn {
+    background: #2196F3;
+    color: white;
+    margin-right: 5px;
+}
+
+.delete-btn {
+    background: #f44336;
+    color: white;
+}
+
+/* Modal */
+.modal {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.4);
+    justify-content: center;
+    align-items: center;
+}
+
+.modal-content {
+    background: white;
+    padding: 20px;
+    width: 350px;
+    border-radius: 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.modal-content input {
+    padding: 10px;
+    border: 1px solid #bbb;
+    border-radius: 5px;
+}
+
+.modal-content button {
+    padding: 10px;
+    border: none;
+    background: black;
+    color: white;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.modal-content .cancel {
+    background: gray;
+}
+
+/* Responsif */
+@media (max-width: 900px) {
+    .layout {
+        flex-direction: column;
+    }
+
+    .sidebar {
+        flex-direction: row;
+        width: 100%;
+        justify-content: space-around;
+        padding: 20px 0;
+    }
+
+    .content {
+        padding: 20px;
+    }
+
+    .card-wrapper {
+        flex-direction: column;
+    }
+
+    .table-box {
+        width: 100%;
+    }
+}
+
+/* Social login buttons (Google & Facebook) */
+.social-login {
+    display: flex;
+    gap: 15px;
+    margin-bottom: 30px;
+}
+
+.social-login button {
+    flex: 1; /* supaya sama lebar */
+    padding: 12px 0;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px; /* space icon & text */
+    font-size: 15px;
+}
+
+.social-login .google {
+    background-color: #db4437;
+}
+
+.social-login .google:hover {
+    background-color: #c1351d;
+}
+
+.social-login .facebook {
+    background-color: #4267B2;
+}
+
+.social-login .facebook:hover {
+    background-color: #365899;
+}
+
+/* Optional: jika ingin icon di dalam button */
+.social-login .google img,
+.social-login .facebook img {
+    width: 18px;
+    height: 18px;
+}
+
+.btn {
+    padding: 10px 15px;
+    background-color: #4CAF50;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 16px;
+    margin-top: 20px;
+}
+
+.card-container {
+    display: flex;
+    background-color: #c3c3c3; /* warna background container saja */
+    height: 250px;
+    width: 1300px; /* lebar total container */
+    margin-top: 20px;
+    overflow-x: auto; /* scroll horizontal */
+    gap: 15px;
+    padding: 10px;
+    border-radius: 10px; /* opsional, biar lebih rapi */
+    flex-wrap: nowrap; /* pastikan tetap satu baris */
+}
+
+

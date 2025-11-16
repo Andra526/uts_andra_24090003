@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sales</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="layout">
+
+    <aside class="sidebar">
+        <div class="icon-list">
+            <img src="img/home.png" id="btnHome" class="side-icon">
+            <img src="img/coin.png" id="btnSales" class="side-icon">
+            <img src="img/chart.png" id="btnProducts" class="side-icon">
+            <img src="img/gear.png" id="btnSettings" class="side-icon">
+        </div>
+    </aside>
+
+    <main class="content">
+
+        <h1 class="title">Sales Report</h1>
+
+        <div class="card-wrapper">
+            <div class="card">
+                <h3>Total Sales</h3>
+                <p id="totalSales">0</p>
+            </div>
+
+            <div class="card">
+                <h3>Total Revenue</h3>
+                <p id="totalRevenue">Rp 0</p>
+            </div>
+        </div>
+
+        <h2 class="sub-title">Riwayat Transaksi</h2>
+        <div class="table-box">
+            <table>
+                <thead>
+                    <tr>
+                        <th>No</th>
+                        <th>Produk</th>
+                        <th>Qty</th>
+                        <th>Total Harga</th>
+                        <th>Tanggal</th>
+                    </tr>
+                </thead>
+                <tbody id="salesTable"></tbody>
+            </table>
+        </div>
+
+    </main>
+
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>

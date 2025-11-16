@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="layout">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+        <div class="icon-list">
+            <img src="img/home.png" id="btnHome" class="side-icon">
+            <img src="img/coin.png" id="btnSales" class="side-icon">
+            <img src="img/chart.png" id="btnProducts" class="side-icon">
+            <img src="img/gear.png" id="btnSettings" class="side-icon">
+        </div>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="content">
+        <h1 class="title">Dashboard</h1>
+
+        <div class="card-wrapper">
+
+            <div class="card">
+                <img src="img/shopping-bag.png" class="card-icon">
+                <h3>Total Products</h3>
+                <p id="totalProducts">0</p>
+            </div>
+
+            <div class="card">
+                <img src="img/shopping-bag.png" class="card-icon">
+                <h3>Total Sales</h3>
+                <p id="totalSales">0</p>
+            </div>
+
+            <div class="card">
+                <img src="img/coin.png" class="card-icon">
+                <h3>Total Revenue</h3>
+                <p id="totalRevenue">Rp 0</p>
+            </div>
+
+        </div>
+
+        <!-- TEMPAT CHART -->
+        <div id="chartContainer"></div>
+        <!-- Tombol menuju daftar produk -->
+<button id="btnGoProducts" class="btn">Ke Daftar Produk</button>
+
+<div class="card-container"></div>
+
+
+
+
+    </main>
+
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
