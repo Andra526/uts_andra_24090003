@@ -3,7 +3,8 @@ NIM : 24090003
 KELAS : 3A
 
 link github repository : https://github.com/Andra526?tab=repositories
-link github pages : https://andra526.github.io/uts_andra_24090003/
+link github pages : https://andra526.github.io/uts_andra_24090003/ 
+UNTUK LOGIN : (username : andra@gmail.com  pasword : 24090003)
 
 deskripsi singkat projek tiap halaman
 1. halaman login (index. html)
