@@ -13,8 +13,8 @@ let products = [];
 // LOAD DATA PRODUK + DASHBOARD
 // ===============================
 function loadData() {
-    // Ambil products dari localStorage
     const savedProducts = localStorage.getItem("products");
+
     if (savedProducts) {
         products = JSON.parse(savedProducts);
     } else {
@@ -22,27 +22,24 @@ function loadData() {
         localStorage.setItem("products", JSON.stringify(products));
     }
 
-    // Inisialisasi sales jika belum ada (berdasarkan produk)
     let salesData = JSON.parse(localStorage.getItem("sales"));
+
     if (!salesData || salesData.length === 0) {
         salesData = products.map(p => ({
             id: p.id,
             name: p.name,
-            quantity: p.sold || 0,  // Jika ada sold sebelumnya, gunakan; default 0
-            total: (p.sold || 0) * p.price
+            quantity: 1,
+            total: p.price * 1,
+            date: new Date().toLocaleString("id-ID") // ➕ TAMBAHAN
         }));
         localStorage.setItem("sales", JSON.stringify(salesData));
     }
 
-    // Render tabel jika ada
-    if (document.getElementById("productTable")) {
-        renderTable();
-    }
+    if (document.getElementById("productTable")) renderTable();
+    if (document.getElementById("totalProducts")) updateDashboard();
 
-    // Update dashboard jika ada
-    if (document.getElementById("totalProducts")) {
-        updateDashboard();
-    }
+    // ➕ TAMBAHAN: render tabel sales jika halaman sales.html
+    if (document.getElementById("salesTable")) renderSalesTable();
 }
 
 // ===============================
@@ -79,6 +76,31 @@ function renderTable() {
 }
 
 // ===============================
+// ➕ TAMBAHAN: RENDER SALES TABLE
+// ===============================
+function renderSalesTable() {
+    const table = document.getElementById("salesTable");
+    if (!table) return;
+
+    let salesData = JSON.parse(localStorage.getItem("sales")) || [];
+
+    table.innerHTML = "";
+
+    salesData.forEach((s, i) => {
+        table.innerHTML += `
+            <tr>
+                <td>${i + 1}</td>
+                <td>${s.name}</td>
+                <td>${s.quantity}</td>
+                <td>Rp ${s.total.toLocaleString("id-ID")}</td>
+                <td>${s.date || "-"}</td>
+            </tr>
+        `;
+    });
+}
+
+
+// ===============================
 // LOGIN PAGE
 // ===============================
 const loginForm = document.getElementById("loginForm");
@@ -101,10 +123,11 @@ if (loginForm) {
         }
     });
 }
+
 const btnGoProducts = document.getElementById("btnGoProducts");
 if (btnGoProducts) {
     btnGoProducts.addEventListener("click", () => {
-        window.location.href = "product.html"; // ganti dengan nama file produkmu
+        window.location.href = "product.html";
     });
 }
 
@@ -112,13 +135,11 @@ if (btnGoProducts) {
 // MODAL: ADD PRODUCT
 // ===============================
 function openAddModal() {
-    const modal = document.getElementById("addModal");
-    if (modal) modal.style.display = "flex";
+    document.getElementById("addModal").style.display = "flex";
 }
 
 function closeAddModal() {
-    const modal = document.getElementById("addModal");
-    if (modal) modal.style.display = "none";
+    document.getElementById("addModal").style.display = "none";
 }
 
 function saveProduct() {
@@ -130,7 +151,6 @@ function saveProduct() {
 
     const newId = products.length ? products[products.length - 1].id + 1 : 1;
 
-    // Tambah produk baru
     products.push({
         id: newId,
         name,
@@ -138,13 +158,15 @@ function saveProduct() {
         stock: Number(stock)
     });
 
-    // Tambah entry ke salesData (simulasi penjualan awal: quantity 1, total = price * 1)
+    localStorage.setItem("products", JSON.stringify(products));
+
     let salesData = JSON.parse(localStorage.getItem("sales")) || [];
     salesData.push({
         id: newId,
         name,
-        quantity: 1,  // Simulasi: produk baru langsung terjual 1 unit
-        total: Number(price) * 1
+        quantity: 1,
+        total: Number(price),
+        date: new Date().toLocaleString("id-ID") // ➕ TAMBAHAN
     });
     localStorage.setItem("sales", JSON.stringify(salesData));
 
@@ -161,10 +183,7 @@ function saveProduct() {
 // MODAL: EDIT PRODUCT
 // ===============================
 function openEditModal(i) {
-    const modal = document.getElementById("editModal");
-    if (!modal) return;
-
-    modal.style.display = "flex";
+    document.getElementById("editModal").style.display = "flex";
     document.getElementById("editIndex").value = i;
 
     document.getElementById("editName").value = products[i].name;
@@ -173,8 +192,7 @@ function openEditModal(i) {
 }
 
 function closeEditModal() {
-    const modal = document.getElementById("editModal");
-    if (modal) modal.style.display = "none";
+    document.getElementById("editModal").style.display = "none";
 }
 
 function updateProduct() {
@@ -184,12 +202,12 @@ function updateProduct() {
     products[i].price = Number(document.getElementById("editPrice").value);
     products[i].stock = Number(document.getElementById("editStock").value);
 
-    // Update salesData jika nama/harga berubah (quantity tetap, total dihitung ulang)
     let salesData = JSON.parse(localStorage.getItem("sales")) || [];
-    const salesIndex = salesData.findIndex(s => s.id === products[i].id);
-    if (salesIndex !== -1) {
-        salesData[salesIndex].name = products[i].name;
-        salesData[salesIndex].total = salesData[salesIndex].quantity * products[i].price;
+    const sIndex = salesData.findIndex(s => s.id === products[i].id);
+
+    if (sIndex !== -1) {
+        salesData[sIndex].name = products[i].name;
+        salesData[sIndex].total = salesData[sIndex].quantity * products[i].price;
         localStorage.setItem("sales", JSON.stringify(salesData));
     }
 
@@ -204,11 +222,9 @@ function updateProduct() {
 function deleteProduct(i) {
     if (!confirm("Yakin ingin menghapus?")) return;
 
-    // Hapus dari products
     const deletedId = products[i].id;
     products.splice(i, 1);
 
-    // Hapus dari salesData
     let salesData = JSON.parse(localStorage.getItem("sales")) || [];
     salesData = salesData.filter(s => s.id !== deletedId);
     localStorage.setItem("sales", JSON.stringify(salesData));
@@ -227,15 +243,12 @@ function updateDashboard() {
 
     if (!totalProductsBox || !totalSalesBox || !totalRevenueBox) return;
 
-    // Total Produk
     totalProductsBox.textContent = products.length;
 
-    // Total Sales (jumlah quantity dari salesData)
     const salesData = JSON.parse(localStorage.getItem("sales")) || [];
     const totalSales = salesData.reduce((acc, s) => acc + s.quantity, 0);
     totalSalesBox.textContent = totalSales;
 
-    // Total Revenue (total uang dari salesData)
     const totalRevenue = salesData.reduce((acc, s) => acc + s.total, 0);
     totalRevenueBox.textContent = "Rp " + totalRevenue.toLocaleString("id-ID");
 }
@@ -253,21 +266,15 @@ safeRedirect("btnSales", "sales.html");
 safeRedirect("btnProducts", "product.html");
 safeRedirect("btnSettings", "settings.html");
 
-
 // ===============================
 // LOGOUT
 // ===============================
 function logout() {
-    localStorage.clear(); // bersihkan data login (opsional)
     alert("Anda telah logout!");
-    window.location.href = "index.html"; // kembali ke halaman login
+    window.location.href = "index.html";
 }
-
-
-
 
 // ===============================
 // LOAD PAGE
 // ===============================
 window.addEventListener("DOMContentLoaded", loadData);
-
